@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AudioSnap test — cross-origin, no CORS</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px}video{width:100%;border-radius:10px}</style>
+</head>
+<body>
+  <h1>Cross-origin media without CORS headers</h1>
+  <p>Setup (two terminals):</p>
+  <ol>
+    <li>Put any MP4 at <code>test-pages/media/local.mp4</code>.</li>
+    <li>Serve the media without CORS: <code>cd test-pages/media &amp;&amp; python3 -m http.server 8080</code></li>
+    <li>Serve this page from another origin: <code>npx serve test-pages -p 3000</code></li>
+    <li>Open <code>http://localhost:3000/cross-origin-nocors.html</code></li>
+  </ol>
+  <p>Expected: the video plays (playback ignores CORS), the card appears with a thumbnail attempt, but
+  extraction fails with a clear CORS explanation — AudioSnap has no host permissions to bypass it, on purpose.</p>
+  <video controls preload="metadata" src="http://localhost:8080/local.mp4"></video>
+</body>
+</html>

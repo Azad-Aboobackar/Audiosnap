@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AudioSnap test pages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #171923; }
+    h1 { font-size: 22px; }
+    li { margin: 10px 0; line-height: 1.5; }
+    code { background: #f0f1f6; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>AudioSnap — local test pages</h1>
+  <p>These pages exercise the scenarios from <code>docs/02-testing-checklist.md</code>.</p>
+  <p>Serve them over HTTP first (the <code>file://</code> protocol needs “Allow access to file URLs”):</p>
+  <pre><code>npx serve test-pages</code></pre>
+  <ul>
+    <li><a href="single-video.html">Single video</a> — CORS-enabled sample MP4 (Big Buck Bunny).</li>
+    <li><a href="multi-video.html">Multiple videos</a> — three players on one page.</li>
+    <li><a href="no-video.html">No video</a> — plain text page (empty state).</li>
+    <li><a href="mse-player.html">MSE / blob player</a> — simulates hls.js-style players (unsupported state).</li>
+    <li><a href="no-metadata.html">Missing metadata</a> — <code>preload="none"</code>, duration unknown.</li>
+    <li><a href="cross-origin-nocors.html">Cross-origin without CORS</a> — follow the instructions on that page.</li>
+  </ul>
+  <p><strong>Local media:</strong> drop any file at <code>test-pages/media/local.mp4</code> and it will be
+  used by several pages.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AudioSnap test — multiple videos</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px}video{width:100%;border-radius:10px;margin-bottom:24px}</style>
+</head>
+<body>
+  <h1>Multiple videos</h1>
+  <p>Expected: three cards listed, each independently extractable. The local one appears only if you
+  added <code>media/local.mp4</code> (otherwise its card shows a fetch error when clicked — also a valid test).</p>
+
+  <video controls preload="metadata"
+         src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+
+  <video controls preload="metadata"
+         src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"></video>
+
+  <video controls preload="metadata" src="media/local.mp4"></video>
+</body>
+</html>

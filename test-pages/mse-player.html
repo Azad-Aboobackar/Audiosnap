@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AudioSnap test — MSE / blob player</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px}video{width:100%;border-radius:10px}</style>
+</head>
+<body>
+  <h1>MSE “player” simulation</h1>
+  <p>Streaming players (hls.js, dash.js, YouTube) expose a <code>blob:</code> MediaSource URL instead of a
+  file. This page creates one without appending data — enough to test detection.</p>
+  <p>Expected: AudioSnap lists the video but marks it <em>Streaming player (MSE/blob) — not supported</em>.</p>
+  <video controls preload="metadata"></video>
+  <script>
+    const video = document.querySelector('video');
+    if ('MediaSource' in window) {
+      const source = new MediaSource();
+      video.src = URL.createObjectURL(source);
+    } else {
+      document.write('<p>MediaSource unsupported in this browser.</p>');
+    }
+  </script>
+</body>
+</html>
